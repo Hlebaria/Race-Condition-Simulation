@@ -1,6 +1,10 @@
 import org.example.DBalternative;
+import org.example.FastService;
 import org.example.Service;
 import org.junit.Test;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class raceCondition {
 
@@ -32,5 +36,25 @@ public class raceCondition {
 
     }
 
+    @Test
+    public void multiThreadAddMany() throws InterruptedException {
+        DBalternative data = new DBalternative();
+        List<Thread> threads = new ArrayList<>();
+
+        for(int i = 0; i < 10000 ; i ++){
+            Thread t = new Thread(new FastService(data));
+            threads.add(t);
+            t.start();
+        }
+
+        for (Thread t : threads) {
+            t.join();
+        }
+
+        System.out.println("Example of 10000 actions, done with unsynchronized threads and no sleep time on threads, simulating real race condition: " + data.getCounter() + " , expected 10000");
+
+    }
+
 
 }
+
